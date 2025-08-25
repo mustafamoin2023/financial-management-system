@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+    <base target="_top">
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>فنانشل مینیجمنٹ ڈیش بورڈ | Financial Dashboard</title>
+    <!-- اردو فونٹس کے لیے بہتر انتخاب -->
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&family=Noto+Nastaliq+Urdu:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4361ee;
+            --secondary: #3f37c9;
+            --accent: #4cc9f0;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --success: #4caf50;
+            --warning: #ff9800;
+            --danger: #f44336;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            --shadow-hover: 0 15px 35px rgba(0, 0, 0, 0.15);
+            --urdu-font: 'Noto Nastaliq Urdu', serif;
+            --arabic-font: 'Noto Sans Arabic', sans-serif;
+            --tajawal-font: 'Tajawal', sans-serif;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: var(--tajawal-font), sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 15px;
+            direction: rtl;
+            font-family: var(--arabic-font), sans-serif;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            color: white;
+        }
+        
+        .header h1 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            font-family: var(--urdu-font), serif;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        .header p {
+            font-size: 18px;
+            opacity: 0.9;
+        }
+        
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr); /* 2 بلاکس فی رو */
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            padding: 25px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            height: 100%; /* یقینی بنائیں کہ تمام کارڈز ایک ہی اونچائی کے ہوں */
+        }
+        
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+        
+        .card-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 20px;
+            text-align: center;
+            position: relative;
+            font-family: var(--urdu-font), serif;
+        }
+        
+        .card-title::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            right: 50%;
+            transform: translateX(50%);
+            width: 40px;
+            height: 3px;
+            background: var(--accent);
+            border-radius: 3px;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            border-radius: 15px;
+            padding: 20px;
+            color: white;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            height: 100%; /* یقینی بنائیں کہ تمام کارڈز ایک ہی اونچائی کے ہوں */
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .stat-card:nth-child(2) {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+        
+        .stat-card:nth-child(3) {
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+        }
+        
+        .stat-card:nth-child(4) {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+        }
+        
+        .stat-value {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            font-size: 14px;
+            opacity: 0.9;
+            font-family: var(--urdu-font), serif;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 20px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(67, 97, 238, 0.3);
+            text-align: center;
+            width: 100%;
+            margin-top: 10px;
+            font-family: var(--tajawal-font), sans-serif;
+            line-height: 1.4;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(67, 97, 238, 0.4);
+        }
+        
+        .btn:active {
+            transform: translateY(1px);
+        }
+        
+        .btn-success {
+            background: linear-gradient(135deg, var(--success), #3d8b40);
+        }
+        
+        .btn-warning {
+            background: linear-gradient(135deg, var(--warning), #e68900);
+        }
+        
+        .btn-danger {
+            background: linear-gradient(135deg, var(--danger), #d32f2f);
+        }
+        
+        .btn-group {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .table-container {
+            overflow-x: auto;
+            margin-top: 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        th, td {
+            padding: 12px 15px;
+            text-align: right;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        th {
+            background-color: var(--primary);
+            color: white;
+            font-weight: 600;
+            font-family: var(--urdu-font), serif;
+        }
+        
+        tr:last-child td {
+            border-bottom: none;
+        }
+        
+        tr:hover {
+            background-color: #f9f9f9;
+        }
+        
+        .action-btn {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: none;
+            color: white;
+        }
+        
+        .action-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .whatsapp-btn {
+            background: linear-gradient(135deg, #25D366, #128C7E);
+        }
+        
+        .progress-container {
+            margin-top: 20px;
+        }
+        
+        .progress-item {
+            margin-bottom: 15px;
+        }
+        
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+        
+        .progress-bar {
+            height: 10px;
+            background-color: #e0e0e0;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            border-radius: 5px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+        }
+        
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: white;
+            padding: 15px 20px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            display: flex;
+            align-items: center;
+            transform: translateX(400px);
+            transition: transform 0.3s ease;
+            z-index: 1000;
+            max-width: 80%;
+        }
+        
+        .notification.show {
+            transform: translateX(0);
+        }
+        
+        .notification.success i {
+            color: var(--success);
+        }
+        
+        .notification.error i {
+            color: var(--danger);
+        }
+        
+        .notification-message {
+            font-weight: 500;
+            font-size: 15px;
+            font-family: var(--tajawal-font), sans-serif;
+            line-height: 1.4;
+            margin-right: 10px;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            color: white;
+            opacity: 0.8;
+            font-size: 14px;
+        }
+        
+        /* موبائل فرینڈلی ڈیزائن کے لیے میڈیا کوئریز */
+        @media (max-width: 1024px) {
+            .dashboard-grid {
+                grid-template-columns: repeat(2, 1fr); /* ٹیبلٹ کے لیے 2 بلاکس فی رو */
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .btn-group {
+                grid-template-columns: 1fr;
+            }
+            
+            .header h1 {
+                font-size: 28px;
+            }
+            
+            .card {
+                padding: 20px;
+            }
+            
+            .card-title {
+                font-size: 18px;
+            }
+            
+            .stat-value {
+                font-size: 24px;
+            }
+            
+            .stat-label {
+                font-size: 12px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr; /* موبائل کے لیے 1 بلاک فی رو */
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .btn-group {
+                grid-template-columns: 1fr;
+            }
+            
+            .header h1 {
+                font-size: 24px;
+            }
+            
+            .card {
+                padding: 15px;
+            }
+            
+            .card-title {
+                font-size: 16px;
+            }
+            
+            .stat-value {
+                font-size: 20px;
+            }
+            
+            .stat-label {
+                font-size: 11px;
+            }
+            
+            th, td {
+                padding: 8px 10px;
+                font-size: 12px;
+            }
+            
+            .notification {
+                top: 10px;
+                right: 10px;
+                left: 10px;
+                padding: 10px 15px;
+            }
+            
+            .notification-message {
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>فنانشل مینیجمنٹ ڈیش بورڈ</h1>
+            <p>آپ کے کاروبار کا مکمل مالی جائزہ</p>
+        </div>
+        
+        <div class="dashboard-grid">
+            <!-- مالی اعداد و شمار -->
+            <div class="card">
+                <h2 class="card-title">مالی اعداد و شمار</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-value" id="dailySales">0</div>
+                        <div class="stat-label">آج کی فروخت</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="monthlySales">0</div>
+                        <div class="stat-label">ماہانہ فروخت</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="totalProfit">0</div>
+                        <div class="stat-label">کل منافع</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="totalExpenses">0</div>
+                        <div class="stat-label">کل اخراجات</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- تیز رپورٹس -->
+            <div class="card">
+                <h2 class="card-title">تیز رپورٹس</h2>
+                <div class="btn-group">
+                    <button class="btn" onclick="generateDailyReport()">
+                        <i class="fas fa-file-alt"></i> روزانہ رپورٹ
+                    </button>
+                    <button class="btn" onclick="generateMonthlyReport()">
+                        <i class="fas fa-chart-bar"></i> ماہانہ رپورٹ
+                    </button>
+                    <button class="btn" onclick="generateInvoice()">
+                        <i class="fas fa-receipt"></i> انوائس بنائیں
+                    </button>
+                    <button class="btn btn-success" onclick="window.location.href='https://script.google.com/macros/s/AKfycbzMVzWnMa_Utu7tn8wERdACiewFhQwbYiTm2_P629vNbdzVKLPdCOvF760lM0Qbkgvm/exec'">
+                        <i class="fas fa-plus"></i> نئی فروخت
+                    </button>
+                </div>
+                
+                <div class="progress-container">
+                    <h3 style="margin-bottom: 15px; font-size: 16px;">ماہانہ ہدف کی پیشرفت</h3>
+                    <div class="progress-item">
+                        <div class="progress-label">
+                            <span>فروخت ہدف</span>
+                            <span id="salesTarget">75%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 75%"></div>
+                        </div>
+                    </div>
+                    <div class="progress-item">
+                        <div class="progress-label">
+                            <span>منافع ہدف</span>
+                            <span id="profitTarget">60%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 60%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- حالیہ فروختیں -->
+            <div class="card">
+                <h2 class="card-title">حالیہ فروختیں</h2>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>تاریخ</th>
+                                <th>انوائس</th>
+                                <th>کسٹمر</th>
+                                <th>رقم</th>
+                                <th>طریقہ</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recentSales">
+                            <tr>
+                                <td colspan="5" style="text-align: center; padding: 20px;">لوڈ ہو رہا ہے...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- ادھار کسٹمرز -->
+            <div class="card">
+                <h2 class="card-title">ادھار کسٹمرز</h2>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>کسٹمر</th>
+                                <th>رقم</th>
+                                <th>آخری تاریخ</th>
+                                <th>عمل</th>
+                            </tr>
+                        </thead>
+                        <tbody id="creditCustomers">
+                            <tr>
+                                <td colspan="4" style="text-align: center; padding: 20px;">لوڈ ہو رہا ہے...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>© 2023 فنانشل مینیجمنٹ سسٹم | تمام حقوق محفوظ ہیں</p>
+        </div>
+    </div>
+    
+    <div id="notification" class="notification">
+        <i class="fas fa-check-circle"></i>
+        <span class="notification-message">کامیابی!</span>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        // صفحہ لوڈ ہونے پر ڈیٹا حاصل کریں
+        document.addEventListener('DOMContentLoaded', function() {
+            updateStats();
+            loadRecentSales();
+            loadCreditCustomers();
+        });
+        
+        // اعداد و شمار اپ ڈیٹ کریں
+        function updateStats() {
+            google.script.run
+                .withSuccessHandler((stats) => {
+                    document.getElementById('dailySales').textContent = stats.dailySales;
+                    document.getElementById('monthlySales').textContent = stats.monthlySales;
+                    document.getElementById('totalProfit').textContent = stats.totalProfit;
+                    document.getElementById('totalExpenses').textContent = stats.totalExpenses;
+                })
+                .withFailureHandler((error) => {
+                    showNotification('اعداد و شمار حاصل کرنے میں خرابی: ' + error.message, 'error');
+                })
+                .getStats();
+        }
+        
+        // حالیہ فروختیں لوڈ کریں
+        function loadRecentSales() {
+            google.script.run
+                .withSuccessHandler((sales) => {
+                    const tbody = document.getElementById('recentSales');
+                    tbody.innerHTML = '';
+                    
+                    if (sales.length === 0) {
+                        tbody.innerHTML = '<tr><td colspan="5" style="text-align: center; padding: 20px;">کوئی ریکارڈ نہیں ملا</td></tr>';
+                        return;
+                    }
+                    
+                    // صرف آخری 5 ریکارڈز دکھائیں
+                    const recentSales = sales.slice(-5);
+                    
+                    recentSales.forEach(sale => {
+                        const row = document.createElement('tr');
+                        row.innerHTML = `
+                            <td>${formatDate(sale[0])}</td>
+                            <td>${sale[1]}</td>
+                            <td>${sale[2]}</td>
+                            <td>${sale[6]}</td>
+                            <td>${sale[7]}</td>
+                        `;
+                        tbody.appendChild(row);
+                    });
+                })
+                .withFailureHandler((error) => {
+                    document.getElementById('recentSales').innerHTML = '<tr><td colspan="5" style="text-align: center; padding: 20px;">خرابی: ' + error.message + '</td></tr>';
+                })
+                .getRecentSales();
+        }
+        
+        // ادھار کسٹمرز لوڈ کریں
+        function loadCreditCustomers() {
+            google.script.run
+                .withSuccessHandler((customers) => {
+                    const tbody = document.getElementById('creditCustomers');
+                    tbody.innerHTML = '';
+                    
+                    if (customers.length === 0) {
+                        tbody.innerHTML = '<tr><td colspan="4" style="text-align: center; padding: 20px;">کوئی ادھار کسٹمر نہیں</td></tr>';
+                        return;
+                    }
+                    
+                    customers.forEach(customer => {
+                        const row = document.createElement('tr');
+                        row.innerHTML = `
+                            <td>${customer[0]}</td>
+                            <td>${customer[5] || '0'}</td>
+                            <td>${formatDate(customer[8])}</td>
+                            <td>
+                                <button class="action-btn whatsapp-btn" onclick="sendWhatsAppAlert('${customer[0]}', '${customer[1]}', '${customer[4]}', '${formatDate(customer[8])}')">
+                                    <i class="fab fa-whatsapp"></i> الرٹ
+                                </button>
+                            </td>
+                        `;
+                        tbody.appendChild(row);
+                    });
+                })
+                .withFailureHandler((error) => {
+                    document.getElementById('creditCustomers').innerHTML = '<tr><td colspan="4" style="text-align: center; padding: 20px;">خرابی: ' + error.message + '</td></tr>';
+                })
+                .getCreditCustomers();
+        }
+        
+        // تاریخ فارمیٹ کریں
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleDateString('ur-PK');
+        }
+        
+        // واٹس ایپ الرٹ بھیجیں
+        function sendWhatsAppAlert(customerName, phoneNumber, invoiceNumber, dueDate) {
+            google.script.run
+                .withSuccessHandler(function(link) {
+                    if (link.startsWith("http")) {
+                        showNotification('واٹس ایپ الرٹ بھیج دیا گیا!', 'success');
+                        window.open(link, "_blank");
+                    } else {
+                        showNotification('خرابی: ' + link, 'error');
+                    }
+                })
+                .sendWhatsAppAlert(customerName, phoneNumber, invoiceNumber, dueDate);
+        }
+        
+        // رپورٹس بنائیں
+        function generateDailyReport() {
+            showNotification('روزانہ رپورٹ تیار ہو رہی ہے...', 'success');
+            google.script.run
+                .withSuccessHandler(() => {
+                    showNotification('روزانہ رپورٹ کامیابی سے تیار ہو گئی!', 'success');
+                })
+                .withFailureHandler((error) => {
+                    showNotification('خرابی: ' + error.message, 'error');
+                })
+                .generateDailySalesReport();
+        }
+        
+        function generateMonthlyReport() {
+            showNotification('ماہانہ رپورٹ تیار ہو رہی ہے...', 'success');
+            google.script.run
+                .withSuccessHandler(() => {
+                    showNotification('ماہانہ رپورٹ کامیابی سے تیار ہو گئی!', 'success');
+                })
+                .withFailureHandler((error) => {
+                    showNotification('خرابی: ' + error.message, 'error');
+                })
+                .generateMonthlyFinancialReport();
+        }
+        
+        function generateInvoice() {
+            showNotification('انوائس تیار ہو رہا ہے...', 'success');
+            google.script.run
+                .withSuccessHandler(() => {
+                    showNotification('انوائس کامیابی سے تیار ہو گیا!', 'success');
+                })
+                .withFailureHandler((error) => {
+                    showNotification('خرابی: ' + error.message, 'error');
+                })
+                .generateInvoice();
+        }
+        
+        // نوٹیفیکیشن دکھائیں
+        function showNotification(message, type = 'success') {
+            const notification = document.getElementById('notification');
+            const notificationMessage = notification.querySelector('.notification-message');
+            const notificationIcon = notification.querySelector('i');
+            
+            notificationMessage.textContent = message;
+            notification.className = 'notification show ' + type;
+            
+            if (type === 'success') {
+                notificationIcon.className = 'fas fa-check-circle';
+            } else {
+                notificationIcon.className = 'fas fa-exclamation-circle';
+            }
+            
+            setTimeout(() => {
+                notification.className = 'notification';
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
